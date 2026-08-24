@@ -1,0 +1,10 @@
+.hero { background: #00a69c; color: #fff; padding: 48rpx 32rpx; }
+.status { font-size: 40rpx; font-weight: 700; }
+.no { margin-top: 12rpx; opacity: .85; }
+.panel { background: #fff; margin: 16rpx 20rpx; padding: 24rpx; border-radius: 16rpx; }
+.addr { color: #888; margin-top: 8rpx; }
+.line { display: flex; margin-bottom: 16rpx; }
+.line image { width: 140rpx; height: 140rpx; background: #f6f6f6; border-radius: 12rpx; margin-right: 16rpx; }
+.sub { color: #999; margin-top: 12rpx; }
+.total { text-align: right; }
+.cancel { margin: 32rpx 40rpx; }

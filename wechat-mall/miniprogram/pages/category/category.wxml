@@ -1,0 +1,26 @@
+<view class="layout">
+  <scroll-view class="side" scroll-y>
+    <view
+      class="side-item {{currentId === item.id && !keyword ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="switchCat"
+    >{{item.name}}</view>
+  </scroll-view>
+  <scroll-view class="main" scroll-y>
+    <view class="hint" wx:if="{{keyword}}">搜索「{{keyword}}」</view>
+    <view class="item" wx:for="{{list}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <image src="{{item.pictureUri}}" mode="aspectFit" />
+      <view class="meta">
+        <view class="name">{{item.name}}</view>
+        <view class="desc">{{item.description}}</view>
+        <view class="row">
+          <text class="price">{{item.price}}</text>
+          <text class="stock">库存 {{item.stock}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!loading && !list.length}}">该分类暂无商品</view>
+  </scroll-view>
+</view>

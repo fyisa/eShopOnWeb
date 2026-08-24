@@ -1,0 +1,23 @@
+<view class="tabs">
+  <view class="tab {{status===''?'on':''}}" data-status="" bindtap="filter">全部</view>
+  <view class="tab {{status==='PAID'?'on':''}}" data-status="PAID" bindtap="filter">待发货</view>
+  <view class="tab {{status==='SHIPPED'?'on':''}}" data-status="SHIPPED" bindtap="filter">待收货</view>
+  <view class="tab {{status==='COMPLETED'?'on':''}}" data-status="COMPLETED" bindtap="filter">已完成</view>
+</view>
+
+<view class="card" wx:for="{{list}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+  <view class="head">
+    <text>{{item.orderNo}}</text>
+    <text class="status">{{item.statusLabel}}</text>
+  </view>
+  <view class="line" wx:for="{{item.items}}" wx:for-item="goods" wx:key="productId">
+    <image src="{{goods.pictureUri}}" mode="aspectFit" />
+    <view class="meta">
+      <view>{{goods.productName}}</view>
+      <view class="sub">¥{{goods.unitPrice}} x{{goods.quantity}}</view>
+    </view>
+  </view>
+  <view class="foot">合计 <text class="price">{{item.totalAmount}}</text></view>
+</view>
+
+<view wx:if="{{!list.length}}" class="empty">暂无订单</view>

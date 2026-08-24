@@ -1,0 +1,21 @@
+<view wx:if="{{order}}" class="page">
+  <view class="hero">
+    <view class="status">{{order.statusLabel}}</view>
+    <view class="no">订单号 {{order.orderNo}}</view>
+  </view>
+  <view class="panel">
+    <view>{{order.receiver}} {{order.phone}}</view>
+    <view class="addr">{{order.address}}</view>
+  </view>
+  <view class="panel">
+    <view class="line" wx:for="{{order.items}}" wx:key="productId">
+      <image src="{{item.pictureUri}}" mode="aspectFit" />
+      <view class="meta">
+        <view>{{item.productName}}</view>
+        <view class="sub">¥{{item.unitPrice}} x{{item.quantity}}</view>
+      </view>
+    </view>
+    <view class="total">实付 <text class="price">{{order.totalAmount}}</text></view>
+  </view>
+  <button wx:if="{{order.status === 'PAID' || order.status === 'PENDING_PAY'}}" class="btn-plain cancel" bindtap="cancel">取消订单</button>
+</view>

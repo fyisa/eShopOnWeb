@@ -1,0 +1,15 @@
+.panel { background: #fff; margin: 16rpx 20rpx; padding: 24rpx; border-radius: 16rpx; }
+.label { color: #888; font-size: 24rpx; margin: 12rpx 0 8rpx; }
+input, textarea { background: #f7f7f7; padding: 16rpx; border-radius: 12rpx; }
+.goods { display: flex; margin-bottom: 16rpx; }
+.goods image { width: 140rpx; height: 140rpx; background: #f6f6f6; border-radius: 12rpx; margin-right: 16rpx; }
+.meta { flex: 1; }
+.name { margin-bottom: 24rpx; }
+.row { display: flex; justify-content: space-between; color: #888; }
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: #fff; display: flex; align-items: center; justify-content: space-between;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+}
+.bar button { background: #00a69c; color: #fff; border-radius: 40rpx; }
+.page { padding-bottom: 160rpx; }

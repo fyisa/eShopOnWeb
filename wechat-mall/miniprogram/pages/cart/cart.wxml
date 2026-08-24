@@ -1,0 +1,31 @@
+<view class="page">
+  <view wx:if="{{!items.length}}" class="empty">
+    <view class="empty-title">购物车还是空的</view>
+    <view>去首页看看热销商品吧</view>
+  </view>
+
+  <view wx:else>
+    <view class="item" wx:for="{{items}}" wx:key="productId">
+      <view class="check {{item.selected ? 'on' : ''}}" bindtap="toggle" data-id="{{item.productId}}"></view>
+      <image src="{{item.pictureUri}}" mode="aspectFit" />
+      <view class="meta">
+        <view class="name">{{item.name}}</view>
+        <view class="row">
+          <text class="price">{{item.price}}</text>
+          <view class="qty">
+            <text bindtap="minus" data-id="{{item.productId}}">-</text>
+            <text class="num">{{item.quantity}}</text>
+            <text bindtap="plus" data-id="{{item.productId}}">+</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="safe"></view>
+    <view class="bar">
+      <view class="check {{allSelected ? 'on' : ''}}" bindtap="toggleAll"></view>
+      <text class="all">全选</text>
+      <view class="sum">合计 <text class="price">{{totalAmount}}</text></view>
+      <button bindtap="checkout">结算({{totalQuantity}})</button>
+    </view>
+  </view>
+</view>
