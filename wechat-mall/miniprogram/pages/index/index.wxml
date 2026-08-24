@@ -1,0 +1,54 @@
+<view class="page">
+  <view class="search-bar">
+    <view class="search-box">
+      <text class="search-icon">⌕</text>
+      <input placeholder="搜索卫衣、杯子、周边" value="{{keyword}}" bindinput="onKeyword" confirm-type="search" bindconfirm="onSearch" />
+    </view>
+  </view>
+
+  <view wx:if="{{error}}" class="empty">
+    <view class="empty-title">{{error}}</view>
+    <button class="btn-primary" bindtap="loadHome">重新加载</button>
+  </view>
+
+  <block wx:else>
+    <swiper wx:if="{{banners.length}}" class="banner" indicator-dots autoplay circular>
+      <swiper-item wx:for="{{banners}}" wx:key="id" bindtap="goBanner" data-id="{{item.productId}}">
+        <image src="{{item.imageUrl}}" mode="aspectFill" />
+        <view class="banner-title">{{item.title}}</view>
+      </swiper-item>
+    </swiper>
+
+    <view class="cats">
+      <view class="cat" wx:for="{{categories}}" wx:key="id" bindtap="goCategory" data-id="{{item.id}}">
+        <view class="cat-icon">{{item.icon}}</view>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+
+    <view class="section-title">热销推荐</view>
+    <view class="grid">
+      <view class="card" wx:for="{{hotProducts}}" wx:key="id">
+        <image src="{{item.pictureUri}}" mode="aspectFit" bindtap="goDetail" data-id="{{item.id}}" />
+        <view class="name">{{item.name}}</view>
+        <view class="row">
+          <text class="price">{{item.price}}</text>
+          <text class="origin">¥{{item.originalPrice}}</text>
+        </view>
+        <button class="mini" size="mini" bindtap="addCart" data-product="{{item}}">加购</button>
+      </view>
+    </view>
+
+    <view class="section-title">上新精选</view>
+    <view class="grid">
+      <view class="card" wx:for="{{newProducts}}" wx:key="id">
+        <image src="{{item.pictureUri}}" mode="aspectFit" bindtap="goDetail" data-id="{{item.id}}" />
+        <view class="name">{{item.name}}</view>
+        <view class="row">
+          <text class="price">{{item.price}}</text>
+          <text class="sales">已售 {{item.sales}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

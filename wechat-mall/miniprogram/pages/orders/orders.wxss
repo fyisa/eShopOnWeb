@@ -1,0 +1,11 @@
+.tabs { display: flex; background: #fff; }
+.tab { flex: 1; text-align: center; padding: 24rpx 0; color: #666; }
+.tab.on { color: #00a69c; font-weight: 700; border-bottom: 4rpx solid #00a69c; }
+.card { background: #fff; margin: 16rpx 20rpx; padding: 20rpx; border-radius: 16rpx; }
+.head, .foot { display: flex; justify-content: space-between; }
+.head { color: #888; font-size: 24rpx; margin-bottom: 12rpx; }
+.status { color: #00a69c; }
+.line { display: flex; margin: 12rpx 0; }
+.line image { width: 120rpx; height: 120rpx; background: #f6f6f6; border-radius: 10rpx; margin-right: 16rpx; }
+.sub { color: #999; margin-top: 12rpx; }
+.foot { margin-top: 8rpx; }

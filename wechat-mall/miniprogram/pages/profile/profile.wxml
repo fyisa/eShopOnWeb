@@ -1,0 +1,15 @@
+<view class="header">
+  <view wx:if="{{user}}">
+    <view class="name">{{user.nickname}}</view>
+    <view class="sub">{{user.username}}</view>
+  </view>
+  <view wx:else bindtap="login">
+    <view class="name">点击登录</view>
+    <view class="sub">登录后同步订单与地址</view>
+  </view>
+</view>
+
+<view class="menu">
+  <view class="row" bindtap="orders">我的订单</view>
+  <view class="row" wx:if="{{user}}" bindtap="logout">退出登录</view>
+</view>

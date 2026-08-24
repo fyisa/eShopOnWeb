@@ -1,0 +1,5 @@
+.header { background: #00a69c; color: #fff; padding: 60rpx 40rpx 80rpx; }
+.name { font-size: 40rpx; font-weight: 700; }
+.sub { margin-top: 8rpx; opacity: .85; }
+.menu { margin: 20rpx; background: #fff; border-radius: 16rpx; }
+.row { padding: 32rpx; border-bottom: 1rpx solid #f2f2f2; }

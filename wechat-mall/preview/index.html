@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>eShop 微商城 · 小程序预览</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <div class="phone">
+      <div class="notch"></div>
+      <header class="nav" id="nav">
+        <button class="back hidden" id="backBtn" type="button">‹</button>
+        <div class="nav-title" id="navTitle">eShop 微商城</div>
+      </header>
+      <main id="app"></main>
+      <nav class="tabbar" id="tabbar"></nav>
+    </div>
+    <aside class="hint">
+      <h1>eShop 微信小程序商城</h1>
+      <p>这是方便浏览器验证的 H5 预览，界面与小程序页面一致。正式开发请用微信开发者工具打开 <code>wechat-mall/miniprogram</code>。</p>
+      <p>后端：Spring Boot · 演示账号 <strong>13800138000 / 123456</strong></p>
+      <p>请先启动 API：<code>cd wechat-mall/server && mvn spring-boot:run</code></p>
+    </aside>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

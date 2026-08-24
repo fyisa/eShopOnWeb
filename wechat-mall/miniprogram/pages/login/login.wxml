@@ -1,0 +1,7 @@
+<view class="page">
+  <view class="brand">eShop 微商城</view>
+  <view class="hint">演示账号 13800138000 / 123456</view>
+  <input placeholder="手机号 / 用户名" value="{{username}}" bindinput="onUsername" />
+  <input placeholder="密码" password value="{{password}}" bindinput="onPassword" />
+  <button class="btn-primary" bindtap="submit" disabled="{{loading}}">登录</button>
+</view>

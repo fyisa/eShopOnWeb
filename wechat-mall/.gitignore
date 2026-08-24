@@ -1,0 +1,8 @@
+server/target/
+server/data/
+*.class
+*.log
+.idea/
+*.iml
+.DS_Store
+preview/.cache/
